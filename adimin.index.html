@@ -1,0 +1,647 @@
+
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uleman Nikah - Undangan Pernikahan Adat Sunda</title>
+    <style>
+        /* --- ANIMASI CSS --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseFrame {
+            0% { border-color: #b89263; box-shadow: 0 0 10px rgba(184, 146, 99, 0.2); }
+            50% { border-color: #7c5835; box-shadow: 0 0 20px rgba(124, 88, 53, 0.4); }
+            100% { border-color: #b89263; box-shadow: 0 0 10px rgba(184, 146, 99, 0.2); }
+        }
+        @keyframes floatText {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* --- STYLING DASAR --- */
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #faf6f0;
+            color: #3d312a;
+            margin: 0;
+            padding: 20px 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- LAYER PEMBUKA (COVER ENVELOPE) --- */
+        #buka-undangan-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #faf6f0;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+            border: 10px solid #b89263;
+            box-sizing: border-box;
+        }
+
+        #buka-undangan-layer.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cover-btn {
+            background-color: #7c5835;
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            font-size: 11pt;
+            font-family: 'Georgia', serif;
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            letter-spacing: 1px;
+        }
+
+        .cover-btn:hover {
+            background-color: #b89263;
+            transform: scale(1.05);
+        }
+
+        /* --- WADAH UTAMA KONTEN --- */
+        .main-wrapper {
+            max-width: 600px;
+            width: 100%;
+            border: 3px double #b89263;
+            padding: 25px;
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+            border-radius: 8px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+        }
+
+        .main-wrapper.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ornament {
+            text-align: center;
+            font-size: 16pt;
+            color: #b89263;
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+
+        .header-title h1 {
+            text-align: center;
+            font-family: 'Times New Roman', serif;
+            font-size: 24pt;
+            color: #7c5835;
+            margin: 0 0 5px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .header-title .sub-title {
+            text-align: center;
+            font-style: italic;
+            font-size: 11pt;
+            color: #8c7665;
+            margin-bottom: 25px;
+        }
+
+        .mukodimah-box {
+            text-align: center;
+            font-size: 10.5pt;
+            margin-bottom: 25px;
+            color: #4a3e36;
+        }
+
+        .arabic-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 15pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #7c5835;
+        }
+
+        .sunda-quote {
+            font-style: italic;
+            color: #8c5a2b;
+            margin: 15px auto;
+            line-height: 1.6;
+            padding: 10px;
+            border-left: 2px solid #b89263;
+            border-right: 2px solid #b89263;
+            background-color: #faf6f0;
+            border-radius: 4px;
+        }
+
+        /* --- BINGKAI FOTO BERANIMASI (SLIDESHOW) --- */
+        .animated-photo-frame {
+            width: 100%;
+            height: 280px;
+            margin: 30px 0;
+            border: 3px solid #b89263;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            animation: pulseFrame 4s infinite ease-in-out;
+        }
+
+        .photo-slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease-in-out;
+            transform: scale(1.05);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .photo-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-1 {
+            background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0, 0, 0, 0.4)), url('https://picsum.photos/id/1063/600/400');
+        }
+        .slide-2 {
+            background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0, 0, 0, 0.4)), url('https://picsum.photos/id/1071/600/400');
+        }
+
+        .photo-overlay-text {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: #ffffff;
+            font-style: italic;
+            font-size: 10.5pt;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+            letter-spacing: 1px;
+        }
+
+        /* --- PROFIL PENGANTIN --- */
+        .couple-container {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .bride-groom {
+            font-size: 18pt;
+            font-weight: bold;
+            color: #7c5835;
+            margin: 5px 0;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .parents-info {
+            font-size: 10pt;
+            color: #6b5b52;
+            font-style: italic;
+        }
+
+        .separator-ampersand {
+            font-size: 22pt;
+            font-family: 'Times New Roman', serif;
+            color: #b89263;
+            margin: 8px 0;
+            font-style: italic;
+        }
+
+        /* --- DETAIL ACARA --- */
+        .details-block {
+            margin: 25px 0;
+            background-color: #f7f3ed;
+            border-top: 2px solid #7c5835;
+            border-bottom: 2px solid #7c5835;
+            padding: 15px;
+            border-radius: 4px;
+        }
+
+        .details-block h2 {
+            font-size: 12pt;
+            color: #7c5835;
+            margin-top: 0;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10pt;
+        }
+
+        .info-table td {
+            padding: 5px 0;
+            vertical-align: top;
+        }
+
+        .label-cell {
+            width: 30%;
+            font-weight: bold;
+            color: #4a3e36;
+        }
+
+        .value-cell {
+            width: 70%;
+            color: #3d312a;
+        }
+
+        /* --- DAFTAR PROSESI ADAT SUNDA --- */
+        .adat-block h2 {
+            font-size: 12pt;
+            color: #7c5835;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid #b89263;
+            padding-bottom: 5px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .adat-item-box {
+            background-color: #faf6f0;
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 3px solid #b89263;
+            margin-bottom: 10px;
+            font-size: 9.5pt;
+            line-height: 1.4;
+            transition: all 0.3s;
+        }
+
+        .adat-item-box:hover {
+            transform: translateX(5px);
+            background-color: #f5ede2;
+        }
+
+        .adat-name {
+            font-weight: bold;
+            color: #7c5835;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        /* --- BAGIAN KIRIM KADO / AMPLOP DIGITAL --- */
+        .gift-block {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .gift-block h2 {
+            font-size: 12pt;
+            color: #7c5835;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-bottom: 1px solid #b89263;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .gift-desc {
+            font-size: 10pt;
+            color: #6b5b52;
+            font-style: italic;
+            margin-bottom: 20px;
+            padding: 0 10px;
+        }
+
+        .gift-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* Card Rekening */
+        .rekening-card {
+            background-color: #f7f3ed;
+            border: 1px solid #d9cebf;
+            padding: 15px;
+            border-radius: 6px;
+            width: 85%;
+            max-width: 320px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .bank-name {
+            font-weight: bold;
+            color: #7c5835;
+            font-size: 12pt;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .acc-number {
+            font-family: monospace;
+            font-size: 13pt;
+            font-weight: bold;
+            color: #3d312a;
+            margin: 8px 0;
+            letter-spacing: 1px;
+        }
+
+        .acc-owner {
+            font-size: 10pt;
+            color: #6b5b52;
+        }
+
+        /* QRIS Container */
+        .qris-container {
+            background-color: #ffffff;
+            border: 2px solid #b89263;
+            padding: 15px;
+            border-radius: 8px;
+            width: 85%;
+            max-width: 260px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            text-align: center;
+        }
+
+        .qris-logo {
+            font-weight: bold;
+            font-size: 14pt;
+            color: #111111;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #111111;
+            display: inline-block;
+            padding: 0 10px;
+        }
+
+        .qris-image-placeholder {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 10px auto;
+            background-color: #f5f5f5;
+            border: 1px dashed #cccccc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 9pt;
+            color: #888888;
+            background-image: radial-gradient(#cccccc 15%, transparent 16%), radial-gradient(#cccccc 15%, transparent 16%);
+            background-size: 10px 10px;
+            background-position: 0 0, 5px 5px;
+        }
+
+        .qris-caption {
+            font-size: 9pt;
+            color: #6b5b52;
+            font-style: italic;
+        }
+
+        /* --- TOMBOL KONTROL AUDIO MELAYANG --- */
+        .music-control-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #7c5835;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            z-index: 999;
+            font-size: 14pt;
+            transition: all 0.3s ease;
+        }
+
+        .music-control-btn.paused {
+            background-color: #b89263;
+        }
+
+        .closing-box {
+            text-align: center;
+            font-size: 10pt;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px double #b89263;
+        }
+
+        .family-signature {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #7c5835;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. COVER / LAYER PEMBUKA -->
+    <div id="buka-undangan-layer">
+        <div class="ornament">❖ ⚜ ❖</div>
+        <h2 style="font-family: 'Times New Roman', serif; color: #7c5835; letter-spacing: 2px; text-transform: uppercase; font-size: 16pt;">Serat Uleman</h2>
+        <p style="font-style: italic; color: #6b5b52; margin: 5px 0 25px 0;">Pernikahan Adat Sunda</p>
+        
+        <div style="text-align: center; font-size: 11pt; color: #3d312a;">
+            <p>Kanu Mulia Saderek/Bapak/Ibu:</p>
+            <h3 style="color: #7c5835; margin: 5px 0; animation: floatText 3s infinite ease-in-out;">Tamu Undangan Istimewa</h3>
+        </div>
+
+        <button class="cover-btn" onclick="bukaUndangan()">✉ Buka Uleman / Undangan</button>
+    </div>
+
+    <!-- 2. PEMUTAR MUSIK AUDIO -->
+    <audio id="backsound-wedding" loop>
+        <source src="lagunikahsunda.mp3.mpeg" type="audio/mpeg">
+    </audio>
+
+    <!-- 3. TOMBOL AUDIO MELAYANG -->
+    <div id="music-btn" class="music-control-btn paused" onclick="toggleMusic()">🎵</div>
+
+    <!-- 4. ISI KONTEN UTAMA -->
+    <div id="main-content" class="main-wrapper">
+        
+        <div class="ornament">❖ ⚜ ❖</div>
+
+        <div class="header-title">
+            <h1>Uleman Nikah</h1>
+            <div class="sub-title">Serat Uleman Pernikahan Adat Sunda</div>
+        </div>
+
+        <div class="mukodimah-box">
+            <div class="arabic-text">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <p><strong>Assalamu’alaikum Warahmatullahi Wabarakatuh</strong></p>
+            
+            <div class="sunda-quote">
+                “Mugi laksana panyungsi rasa, mapag bagja nu saenyana. Niat suci ngajatukrami, ngabeungkeut jangji raga jeung pati dumasar kana rido Gusti Nu Maha Suci.”
+            </div>
+            
+            <p>Kalayan nyuhunkeun rahmat sarta rido ti Allah SWT, parantos kasumpingan mangsa nu utama, nincak mangsa nu mustari pikeun ngahijikeun dua manah dina beungkeutan suci jatukrami. Si kuring sakulawargi ngulem saderek sadayana pikeun sumping ka acara pernikahan murangkalih kami:</p>
+        </div>
+
+        <!-- TEMPAT ANIMASI FOTO SLIDESHOW -->
+        <div class="animated-photo-frame">
+            <div class="photo-slide slide-1 active"></div>
+            <div class="photo-slide slide-2"></div>
+            <div class="photo-overlay-text">✨ Kedamaian & Kanyaah Salawasna ✨</div>
+        </div>
+
+        <div class="couple-container">
+            <div class="bride-groom">[Nama Lengkap Pengantin Wanita] ([Nama Panggilan])</div>
+            <div class="parents-info">Putri ti Pasangan: Bapak [Nama Ayah] & Ibu [Nama Ibu]</div>
+            
+            <div class="separator-ampersand">&</div>
+            
+            <div class="bride-groom">[Nama Lengkap Pengantin Pria] ([Nama Panggilan])</div>
+            <div class="parents-info">Putra ti Pasangan: Bapak [Nama Ayah] & Ibu [Nama Ibu]</div>
+        </div>
+
+        <div class="details-block">
+            <h2>Waktos & Tempat Acara</h2>
+            <table class="info-table">
+                <tr>
+                    <td class="label-cell">Dinten / Kaping</td>
+                    <td class="value-cell">: [Hari, Tanggal Bulan Tahun] (Contoh: Saptu, 12 September 2026)</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Akad Nikah</td>
+                    <td class="value-cell">: Tabuh 08.00 - 09.30 WIB</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Prosesi Adat</td>
+                    <td class="value-cell">: Tabuh 09.30 - 10.30 WIB (Mapag Panganten)</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Resepsi</td>
+                    <td class="value-cell">: Tabuh 10.30 WIB - Selesaé</td>
+                </tr>
+                <tr>
+                    <td class="label-cell">Tempat</td>
+                    <td class="value-cell">: <strong>[Nama Gedung / Kediaman]</strong><br>[Alamat Lengkap, Kecamatan, Kabupaten/Kota]</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="adat-block">
+            <h2>Runtuyan Acara Adat Sunda</h2>
+            <div class="adat-item-box">
+                <span class="adat-name">1. Mapag Panganten</span>
+                Ngabagéakeun kadatangan pangantén anu dipingpin ku Aki Lengser sarta dipirig ku penari adat Sunda.
+            </div>
+            <div class="adat-item-box">
+                <span class="adat-name">2. Sungkeman</span>
+                Wujud pamitan, menta dihampura sarta menta doa restu anu jero ka sepuh ti duaan pangantén.
+            </div>
+            <div class="adat-item-box">
+                <span class="adat-name">3. Huap Lingkung & Pabetot Bakakak</span>
+                Simbol kanyaah sepuh anu terakhir, sarta tradisi pabetot hayam minangka siloka babagi rejeki rumah tangga.
+            </div>
+            <div class="adat-item-box">
+                <span class="adat-name">4. Meuleum Harupat & Saweran</span>
+                Nyimbolkeun konci ketenangan dina ngarengsekeun pasualan sarta babagi nasehat luhung dipirig sawer artos & beas.
+            </div>
+        </div>
+
+        <!-- SEKSI KIRIM KADO / AMPLOP DIGITAL -->
+        <div class="gift-block">
+            <h2>Kirim Kado / Amplop Digital</h2>
+            <div class="gift-desc">
+                Tanpa mengurangi rasa hormat, bagi keluarga dan kerabat yang ingin memberikan tanda kasih untuk kedua mempelai, dapat mengirimkannya melalui dompet digital atau rekening di bawah ini:
+            </div>
+            
+            <div class="gift-container">
+                <!-- 1. Nomor Rekening Bank -->
+                <div class="rekening-card">
+                    <div class="bank-name">🏦 BANK CENTRAL ASIA (BCA)</div>
+                    <div class="acc-number">[1234-5678-90]</div>
+                    <div class="acc-owner">A/N: [Nama Penerima]</div>
+                </div>
+
+                <!-- 2. Penampilan QRIS -->
+                <div class="qris-container">
+                    <div class="qris-logo">QRIS</div>
+                    <div class="qris-image-placeholder">
+                        <span>[ Tempatkan Gambar QRIS Anda di Sini ]</span>
+                    </div>
+                    <div class="qris-caption">Pindai menggunakan M-Banking atau E-Wallet (Gopay/OVO/Dana)</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="closing-box">
+            <p>Tangtos janten kabagjaan anu taya papadana upami saderek sadayana tiasa sumping sarta masihan doa restu.</p>
+            <p><strong>Wassalamu’alaikum Warahmatullahi Wabarakatuh</strong></p>
+            <div class="family-signature">
+                Kami nu ngulem: Kulawargi [Nama Keluarga Wanita] & [Nama Keluarga Pria]
+            </div>
+        </div>
+
+    </div>
+
+    <!-- --- JAVASCRIPT LOGIC --- -->
+    <script>
+        function bukaUndangan() {
+            document.getElementById('buka-undangan-layer').classList.add('hide');
+            document.getElementById('main-content').classList.add('show');
+
+            const audio = document.getElementById('backsound-wedding');
+            const musicBtn = document.getElementById('music-btn');
+            
+            audio.play().then(() => {
+                musicBtn.classList.remove('paused');
+            }).catch(e => console.log("Audio play deferred"));
+
+            startPhotoSlideshow();
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('backsound-wedding');
+            const musicBtn = document.getElementById('music-btn');
+
+            if (audio.paused) {
+                audio.play();
+                musicBtn.classList.remove('paused');
+            } else {
+                audio.pause();
+                musicBtn.classList.add('paused');
+            }
+        }
+
+        function startPhotoSlideshow() {
+            const slides = document.querySelectorAll('.photo-slide');
+            let currentSlide = 0;
+
+            setInterval(() => {
+                slides[currentSlide].classList.remove('active');
+                currentSlide = (currentSlide + 1) % slides.length;
+                slides[currentSlide].classList.add('active');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
